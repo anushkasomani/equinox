@@ -1,0 +1,45 @@
+{
+    "$schema": "https://turbo.build/schema.json",
+    "ui": "tui",
+    "tasks": {
+        "build": {
+            "dependsOn": [
+                "^build"
+            ],
+            "outputs": [
+                "dist/**",
+                ".next/**",
+                "!.next/cache/**",
+                "build/**"
+            ]
+        },
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        "lint": {
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "test": {
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "clean": {
+            "cache": false
+        }
+    },
+    "globalEnv": [
+        "PORT",
+        "RPC_URL",
+        "EXECUTOR_PRIVATE_KEY",
+        "EXECUTOR_ADDRESS",
+        "USDC_ADDRESS",
+        "PERP_ENGINE_ADDRESS",
+        "PERP_ENGINE_ZK_ADDRESS",
+    "HACKM_MANAGER_ADDRESS",
+        "LIQUIDITY_POOL_ADDRESS"
+    ]
+}

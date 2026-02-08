@@ -1,0 +1,31 @@
+{
+  "positions": [
+    {
+      "id": "pos_rehydrated_0",
+      "user": "0xtestuser1",
+      "asset": 0,
+      "sizeUsd": "1000000000000000000000",
+      "margin": "99535430577752409956",
+      "entryPrice": "250000000000000000000",
+      "isLong": true,
+      "entryFundingRate": "0",
+      "lastBorrowingUpdate": 1770533585054,
+      "createdAt": 1770387078441,
+      "updatedAt": 1770533585054
+    },
+    {
+      "id": "pos_rehydrated_1",
+      "user": "0xtestuser1",
+      "asset": 2,
+      "sizeUsd": "5000000000000000000000",
+      "margin": "497677152888762049732",
+      "entryPrice": "3500000000000000000000",
+      "isLong": true,
+      "entryFundingRate": "0",
+      "lastBorrowingUpdate": 1770533585054,
+      "createdAt": 1770387078441,
+      "updatedAt": 1770533585055
+    }
+  ],
+  "lastUpdate": 1770533585055
+}

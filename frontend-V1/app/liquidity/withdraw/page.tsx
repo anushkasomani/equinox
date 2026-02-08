@@ -1,0 +1,93 @@
+'use client'
+
+import { useWriteContract, useAccount } from 'wagmi'
+import { useState } from 'react'
+import { parseUnits } from 'viem'
+import poolAbiJson from '@/abis/LiquidityPool.json'
+import usdcAbiJson from '@/abis/MockERc20.json'
+import { CONTRACTS } from '@/app/config/contracts'
+
+const LIQ_POOL = CONTRACTS.LIQUIDITY_POOL
+const USDC_TOKEN = CONTRACTS.USDC
+
+const POOL_ABI = poolAbiJson.abi
+const USDC_ABI = usdcAbiJson.abi
+
+export default function WithdrawPage() {
+  const { writeContractAsync } = useWriteContract()
+  const { isConnected } = useAccount()
+
+  const [amount, setAmount] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleWithdraw = async () => {
+    if (!isConnected) {
+      alert('⚠️ Please connect your wallet.')
+      return
+    }
+    if (!amount || parseFloat(amount) <= 0) {
+      alert('⚠️ Enter a valid amount.')
+      return
+    }
+    const usdcAmount = parseUnits(amount, 6)
+    try {
+      setLoading(true)
+      // Approve LP token burn (if required by your contract logic)
+      await writeContractAsync({
+        address: USDC_TOKEN,
+        abi: USDC_ABI,
+        functionName: 'approve',
+        args: [LIQ_POOL, usdcAmount],
+      })
+      await writeContractAsync({
+        address: LIQ_POOL,
+        abi: POOL_ABI,
+        functionName: 'withdraw',
+        args: [usdcAmount],
+      })
+      alert('✅ Withdrawal successful!')
+      setAmount('')
+    } catch (err) {
+      console.error(err)
+      alert('❌ Withdrawal failed. Check logs.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="page-bg min-h-screen flex items-center justify-center px-4 py-12">
+      <div className="relative z-10 w-full max-w-md card-elevated p-8 flex flex-col gap-6">
+        <div className="text-center mb-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">Liquidity</span>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Withdraw from Pool</h1>
+          <p className="text-[var(--text-muted)] text-sm mt-2">
+            Withdraw your USDC by burning your LP tokens.
+          </p>
+        </div>
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-2 text-[var(--text-muted)]">USDC Amount</label>
+            <input
+              type="number"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/40 placeholder-[var(--text-subtle)] disabled:opacity-50"
+              placeholder="Enter amount"
+              min="0"
+              step="0.01"
+              disabled={!isConnected}
+            />
+          </div>
+          <button
+            onClick={handleWithdraw}
+            disabled={loading || !isConnected || !amount || parseFloat(amount) <= 0}
+            className="w-full py-3 rounded-xl font-bold text-lg bg-gradient-to-r from-blue-500 to-cyan-600 text-white shadow-lg hover:from-blue-400 hover:to-cyan-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {!isConnected ? 'Connect Wallet' : loading ? 'Processing...' : 'Withdraw USDC'}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

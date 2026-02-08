@@ -1,0 +1,33 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x072Ecc90fA0Ac2292e760a57304A87Ad6c32bc89",
+  "deployedAt": "2026-02-06",
+  "configuredAt": "2026-02-07T06:51:17.791Z",
+  "contracts": {
+    "Utils": "0x9cD2d8F6bf7020da840b530e642aebfEB18D8d09",
+    "MarketStatusOracle": "0xCd85d430b6deFB65B3C4681608E851D896F2B524",
+    "TSLAOracleManager": "0xbdc476cAC3F227483dda00C9D249a1fa3c8a8b74",
+    "AAPLOracleManager": "0xb53fbbd057E5E630065CD6830D077523eC8A49Fe",
+    "ChainlinkManager": "0xc68259202788ef79AE551aEbDA964f3e793893d7",
+    "LiquidityPool": "0x36ebab69C5C1147c80152CF8dD94893685aBd23d",
+    "Vault": "0x15885409CE547A8Ef748f9D8c52a71c81d12F438",
+    "ReceiverContract": "0x50c2BFad34A14c39b7d3911cedfb20a0a5509385",
+    "PerpEngine": "0x829F68Dd2465CF80a57d741fD17066De70c01171",
+    "PerpEngineZk": "0xf4b9f013894C8292be89460d58694E1874A63422",
+    "sTSLA": "0x825F007410290C710A7B94E163B1aC722f9f4D9D",
+    "sAPPL": "0xF42cB5BC82f6998B9c4E6E9605cdaf7bcd8Cff8A"
+  },
+  "externalContracts": {
+    "USDC": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "CCIPRouter": "0x0BF3dE8c5D3e8A2B34D2BEeB17ABfCeBaf363A59"
+  },
+  "configuration": {
+    "chainlinkFunctionsRouter": "0xb83E47C2bC239B3bf370bc41e1459A34b41238D0",
+    "chainlinkDonId": "0x66756e2d657468657265756d2d7365706f6c69612d3100000000000000000000",
+    "initialLiquidityUSDC": "10000000",
+    "feeReceiver": "0x072Ecc90fA0Ac2292e760a57304A87Ad6c32bc89",
+    "lpProvider": "0x072Ecc90fA0Ac2292e760a57304A87Ad6c32bc89",
+    "vaultStarted": true
+  }
+}
