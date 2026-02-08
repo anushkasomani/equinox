@@ -10,12 +10,12 @@
     },
     "0x072ecc90fa0ac2292e760a57304a87ad6c32bc89": {
       "totalDeposited": "6000000000000000000",
-      "freeBalance": "5998501000000000000",
+      "freeBalance": "5997801600000000000",
       "lockedBalance": "0",
-      "totalFees": "999167660229578893",
+      "totalFees": "999867060229578893",
       "totalRealizedPnl": "-370610004783363963",
-      "lastUpdate": 1770532417741
+      "lastUpdate": 1770540373875
     }
   },
-  "lastUpdate": 1770532417741
+  "lastUpdate": 1770540373875
 }

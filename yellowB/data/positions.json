@@ -5,27 +5,27 @@
       "user": "0xtestuser1",
       "asset": 0,
       "sizeUsd": "1000000000000000000000",
-      "margin": "99535430577752409956",
+      "margin": "99509883663115169986",
       "entryPrice": "250000000000000000000",
       "isLong": true,
       "entryFundingRate": "0",
-      "lastBorrowingUpdate": 1770533585054,
+      "lastBorrowingUpdate": 1770541641529,
       "createdAt": 1770387078441,
-      "updatedAt": 1770533585054
+      "updatedAt": 1770541641529
     },
     {
       "id": "pos_rehydrated_1",
       "user": "0xtestuser1",
       "asset": 2,
       "sizeUsd": "5000000000000000000000",
-      "margin": "497677152888762049732",
+      "margin": "497549418315575849844",
       "entryPrice": "3500000000000000000000",
       "isLong": true,
       "entryFundingRate": "0",
-      "lastBorrowingUpdate": 1770533585054,
+      "lastBorrowingUpdate": 1770541641529,
       "createdAt": 1770387078441,
-      "updatedAt": 1770533585055
+      "updatedAt": 1770541641529
     }
   ],
-  "lastUpdate": 1770533585055
+  "lastUpdate": 1770541641529
 }

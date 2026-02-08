@@ -1011,7 +1011,7 @@ app.post("/admin/spot-prices/:asset", (req, res) => {
 // ============================================================
 
 async function startServer() {
-  console.log("\n🚀 Starting psiX Yellow Backend...\n");
+  console.log("\n🚀 Starting Yellow Backend...\n");
 
   // Initialize positions database from local file first
   initPositionsDB();
